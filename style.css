@@ -1,0 +1,99 @@
+/* 1. Tạo hiệu ứng nền động cực quang chuyển sắc mềm mại */
+@keyframes auroraAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.stApp {
+    background: linear-gradient(217deg, rgba(165, 180, 252, 0.4), rgba(255,0,0,0) 70.71%),
+                linear-gradient(127deg, rgba(147, 197, 253, 0.4), rgba(0,255,0,0) 70.71%),
+                linear-gradient(336deg, rgba(196, 181, 253, 0.5), rgba(0,0,255,0) 70.71%),
+                linear-gradient(45deg, #F3F4F6, #EEF2F6, #E0E7FF) !important;
+    background-size: 300% 300% !important;
+    animation: auroraAnimation 12s ease infinite !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* 2. Tiêu đề ứng dụng đổ chữ nghệ thuật */
+.main-title {
+    background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 0px;
+}
+
+/* 3. Văn bản mặc định quay về màu tối để dễ đọc trên nền sáng */
+h3, p, span, label, .stSlider {
+    color: #1E293B !important;
+}
+
+/* 4. Thẻ chứa "Kính mờ phủ gương" (Glassmorphism) trên nền sáng */
+[data-testid="stMetricContainer"], 
+.stElementContainer div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    padding: 24px !important;
+    transition: all 0.4s ease !important;
+}
+
+/* Hiệu ứng nổi bật lên khi rê chuột vào thẻ */
+.stElementContainer div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12) !important;
+    border: 1px solid rgba(79, 70, 229, 0.2) !important;
+}
+
+/* 5. Thiết kế lại nút bấm dự đoán (Glow & Gradient) */
+div.stButton > button:first-child {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+    color: white !important;
+    border-radius: 14px !important;
+    border: none !important;
+    padding: 14px 0px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.stButton > button:first-child:hover {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+    box-shadow: 0 6px 25px rgba(124, 58, 237, 0.6) !important;
+    transform: translateY(-2px);
+}
+
+/* 6. Tùy biến thanh trượt Slider sang màu xanh Indigo dịu mắt */
+.stSlider [data-baseweb="slider"] [style*="background-color: rgb(255, 75, 75)"] {
+    background-color: #6366F1 !important;
+}
+
+/* 7. Hộp kết quả tùy biến mềm mại phù hợp nền sáng */
+.result-box-pass {
+    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+    padding: 18px;
+    border-radius: 14px;
+    border-left: 6px solid #10B981;
+    color: #065F46;
+    font-size: 14.5px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+.result-box-fail {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+    padding: 18px;
+    border-radius: 14px;
+    border-left: 6px solid #EF4444;
+    color: #991B1B;
+    font-size: 14.5px;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+}
